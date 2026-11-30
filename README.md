@@ -14,5 +14,5 @@ Taylor: Developed the BTree implementation in BTree.h, worked on commenting and 
 ## 4. Project 4 Additions
 Taylor: Implemented a patient search history using a stack in C++. The stack allows the most revently searched patients to appear first. Users can search for patients by their date of birth using the p command, and successful searches are added to the stack. The r command displays the search history and creates a temporary copy of the stack to preserve the original data. This feature allows users to review previous patient searches without affecting the B-Trees. 
 Rocket: Created a terminal menu, allowing viewed statistics, text tracking of all hosptial operations, and showing ordering of BTrees. Includes help operation and shows doctors, patients and their current statuses.
-Lindsay
+Lindsay: Added interactive click handling in the SFML visualization so users can click on patients to view their history and detailed information.
 
