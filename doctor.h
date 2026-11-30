@@ -31,6 +31,7 @@ public:
 	void takePatient(Patient* patient, int hour) {
 		currentPatient = patient;
 		patient->setStartTime(hour);
+		patient->setDoctorName(name);
 	}
 	/*Treats the current patient for one hour, no input, output is none*/
 	void hourOfTreatment() {

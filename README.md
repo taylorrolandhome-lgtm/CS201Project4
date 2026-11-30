@@ -1,4 +1,5 @@
-# Project-3-CS200
+# Project-4-CS200
+
 
 ## 1. Simulation Overview/Example
 Our project simulates an operating hospital using patients, doctors, and B-Trees. This simulation tracks patients entering the hospital, waiting for treatment, doctor assignments, and eventually being discharged. Time advances one hour at a time, and allows the user to see how the hospital changes throught the simulation. To begin, 8 patients are admitted into the waiting room. Each patient has a name, date of birth, age, condition level, arrival time, and critical waiting time. The patients are organized in a B-Tree based on their condition level, arrival time, and birthday. Patients with worse conditions have higher priority to be treated. If two patients have the same condition level, the patient who was there first has priority. Doctors also have a B-Tree that stores their information including their name, birthday, skill level, and assigned shift. Each doctor works and 8-hour shift, and their skill level determines how much they can improve a patients condtion per hour of treatment. Doctors can only accept new patients during their shift times, but they can continue treating a patient after their shift ends. Each time the user advances the simulation by one hour, doctors treat their assigned patients, and patients whose condtion reaches zero are discharged. Available doctors on the current shift are then assigned patients from the waiting room based on priority. Patients who remian in the waiting room become one condition worse per hour. If a patient waits 5 hours without receiving treatment, they are marked as critical. Finally, two new patients are admitted into the hospital
@@ -12,5 +13,6 @@ Lindsay: Developed all of the visual SFML components, made the UML class diagram
 Taylor: Developed the BTree implementation in BTree.h, worked on commenting and structure of the programs, made the patient and doctor datasets, and helped set up the UML class diagram and report. 
 ## 4. Project 4 Additions
 Taylor: Implemented a patient search history using a stack in C++. The stack allows the most revently searched patients to appear first. Users can search for patients by their date of birth using the p command, and successful searches are added to the stack. The r command displays the search history and creates a temporary copy of the stack to preserve the original data. This feature allows users to review previous patient searches without affecting the B-Trees. 
-
+Rocket: Created a terminal menu, allowing viewed statistics, text tracking of all hosptial operations, and showing ordering of BTrees. Includes help operation and shows doctors, patients and their current statuses.
+Lindsay
 

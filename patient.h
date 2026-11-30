@@ -18,12 +18,14 @@ private:
     int startTime; // hour treatment began 
 	int dischargeTime; // hour treatment ended
 	bool isCritical; // true if patient is critical and needs immediate attention
+    int initialCondition; // condition when the patient was admitted
+    std::string doctorName; // doctor who treated this visit, empty until assigned
     
 public:
     /*Creates a new patient with information, inputs are patient's name, birthday, age, condition, arrival time, and critical time
     Output is initializing a Patient object with the values*/
 	Patient(const std::string& name, const std::string& birthday, int age, int condition, int arrivalTime, int criticalTime):
-		name(name), birthday(birthday), age(age), condition(condition), arrivalTime(arrivalTime), criticalTime(criticalTime), treatmentTime(0), startTime(-1), dischargeTime(-1), isCritical(false) {
+		name(name), birthday(birthday), age(age), condition(condition), arrivalTime(arrivalTime), criticalTime(criticalTime), treatmentTime(0), startTime(-1), dischargeTime(-1), isCritical(false), initialCondition(condition) {
 	}
     /*Returns the patient's name, no input, output is patient's name as a string*/
 	std::string getName() const { return name; }
@@ -45,6 +47,9 @@ public:
     int getDischargeTime() const { return dischargeTime; }
     /*Returns true if patient is critical, false otherwise, no input, output is true or false depending*/
     bool getIsCritical() const { return isCritical; }
+    int getInitialCondition() const { return initialCondition; }
+    std::string getDoctorName() const { return doctorName; }
+    void setDoctorName(const std::string& n) { doctorName = n; }
 
     /*Updates the patients condition, input is c, the patient's new condition, no output*/
     void setCondition(int c) {

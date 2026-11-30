@@ -47,10 +47,12 @@ void runVisualization(Hospital& hospital) {
     window.setFramerateLimit(60);
 
     sf::Font font;
-    // Try another system font if the first one is unavailable.
+    // Try another system font if the first one is unavailable (macOS, then Windows).
     if (!font.openFromFile("/System/Library/Fonts/Supplemental/Arial.ttf")) {
-        if (!font.openFromFile("/System/Library/Fonts/Helvetica.ttc")) {
-            std::cerr << "Warning: Could not load system font.\n";
+        if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) {
+            if (!font.openFromFile("/System/Library/Fonts/Helvetica.ttc")) {
+                std::cerr << "Warning: Could not load system font.\n";
+            }
         }
     }
 

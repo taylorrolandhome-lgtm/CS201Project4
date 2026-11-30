@@ -64,6 +64,41 @@ public:
 		return nullptr;
 	}
 
+	std::vector<Patient*> findVisits(const std::string& dob) const {
+		std::vector<Patient*> visits;
+		for (const auto& patient : allPatients) {
+			if (patient->getBirthday() == dob) visits.push_back(patient.get());
+		}
+		return visits;
+	}
+
+	bool printPatientRecord(const std::string& dob) const {
+		std::vector<Patient*> visits = findVisits(dob);
+		if (visits.empty()) return false;
+		const Patient* first = visits.front();
+		std::cout << "Patient record: " << first->getName() << " (DOB: " << first->getBirthday() << ", age " << first->getAge() << "), " << visits.size() << (visits.size() == 1 ? " visit" : " visits") << "\n";
+		std::cout << std::left << std::setw(7) << "Visit" << std::setw(9) << "Arrived" << std::setw(11) << "Condition" << std::setw(14) << "Status" << std::setw(20) << "Doctor" << std::setw(8) << "Waited" << std::setw(9) << "Treated" << std::setw(12) << "Discharged" << std::setw(10) << "Critical" << "\n";
+		for (size_t i = 0; i < visits.size(); ++i) {
+			const Patient* v = visits[i];
+			std::string status;
+			int waited;
+			if (v->getStartTime() < 0) {
+				status = "Waiting";
+				waited = hour - v->getArrivalTime();
+			}
+			else {
+				status = (v->getDischargeTime() < 0) ? "In treatment" : "Discharged";
+				waited = v->getStartTime() - v->getArrivalTime();
+			}
+			std::string condition = std::to_string(v->getInitialCondition()) + " -> " + std::to_string(v->getCondition());
+			std::cout << std::left << std::setw(7) << (i + 1) << std::setw(9) << v->getArrivalTime() << std::setw(11) << condition << std::setw(14) << status
+				<< std::setw(20) << (v->getDoctorName().empty() ? "-" : v->getDoctorName()) << std::setw(8) << (std::to_string(waited) + "h")
+				<< std::setw(9) << (std::to_string(v->getTreatmentTime()) + "h") << std::setw(12) << (v->getDischargeTime() < 0 ? "-" : "hour " + std::to_string(v->getDischargeTime()))
+				<< std::setw(10) << (v->getIsCritical() ? "Yes" : "No") << "\n";
+		}
+		return true;
+	}
+
 	// Used by the SFML front end
 	std::vector<Patient*> getWaitingPatients() const { return waitingRoom.toVector(); }
 	std::vector<Doctor*> getAllDoctors() const { return doctors.toVector(); }

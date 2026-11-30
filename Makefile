@@ -14,6 +14,11 @@ else
     LDFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
 endif
 
+ifdef SFML_DIR
+    CXXFLAGS += -I"$(SFML_DIR)/include"
+    LDFLAGS := -L"$(SFML_DIR)/lib" $(LDFLAGS)
+endif
+
 TARGET = hospital_sim
 SRCS = main.cpp visual.cpp
 

@@ -1,3 +1,14 @@
+/*Lindsay Etheridge, Taylor Roland, Rocket Jauriqui
+
+Prof. Yessick
+TA Lucas Hasting
+
+This is a hospital simulation made in C++, implementing B Trees to manage patients of differing and changing conditions, having doctors treat them
+and then leaving the b tree, to be added automatically and randomly on a 24 hour clock, which can be manually stepped through.
+Sources:
+https://www.geeksforgeeks.org/cpp/b-tree-implementation-in-cpp/
+https://www.sanfoundry.com/cpp-program-implement-b-tree/ Claude AI*/
+
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -83,7 +94,7 @@ int main(int argc, char* argv[]) {
             }
             Patient* patient = hospital.searchPatient(dob);
             if (patient!= nullptr) {
-                std::cout << "Found patient: " << patient->getName() << " (DOB: " << patient->getBirthday() << ")\n";
+                hospital.printPatientRecord(dob);
                 //add search to stack
                 searchHistory.pushSearch(patient->getName() + " (DOB: " + patient->getBirthday() + ")"
                 );
